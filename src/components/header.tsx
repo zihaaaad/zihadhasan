@@ -24,11 +24,11 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-14 border-b border-border bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-14 border-b border-border-strong bg-background/92 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="inline-flex min-h-[40px] items-center text-base font-medium tracking-[-0.01em] text-foreground transition-opacity duration-150 hover:opacity-75"
+            className="inline-flex min-h-[40px] items-center font-serif text-lg font-medium tracking-[-0.01em] text-foreground transition-opacity duration-150 hover:opacity-75"
           >
             {PROFILE.name}
           </a>
@@ -54,7 +54,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
             >
               <Github strokeWidth={1.5} className="h-4 w-4" />
             </a>
@@ -63,7 +63,7 @@ export function Header() {
               type="button"
               onClick={() => setTheme(isDark ? "light" : "dark")}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
             >
               {mounted ? (
                 isDark ? (

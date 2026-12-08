@@ -34,7 +34,7 @@ export function CopyEmailButton({
         type="button"
         onClick={handleCopy}
         aria-label={copied ? "Email copied" : `Copy ${email}`}
-        className={`inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97] ${className}`}
+        className={`inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-[4px] border border-border-strong bg-surface px-3.5 text-xs font-medium text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97] ${className}`}
       >
         {copied ? (
           <>
@@ -56,7 +56,7 @@ export function CopyEmailButton({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Email copied" : `Copy ${email}`}
-      className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-raised px-5 text-sm font-medium text-foreground transition-colors transition-transform duration-150 hover:bg-surface active:scale-[0.97] ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-[4px] border border-border-strong bg-surface px-5 text-sm font-medium text-foreground transition-colors transition-transform duration-150 hover:bg-raised active:scale-[0.97] ${className}`}
     >
       {copied ? (
         <>

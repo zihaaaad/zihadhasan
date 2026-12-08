@@ -20,8 +20,8 @@ export default function HomePage() {
             <div className="lg:col-span-8 space-y-5 sm:space-y-6">
               {/* Compact mobile identity header pairs square portrait next to name */}
               <div className="flex items-center gap-4 lg:block lg:space-y-4">
-                <div className="lg:hidden h-16 w-16 sm:h-20 sm:w-20 shrink-0 rounded-xl border border-border bg-surface p-1">
-                  <div className="h-full w-full overflow-hidden rounded-lg bg-raised">
+                <div className="lg:hidden h-16 w-16 sm:h-20 sm:w-20 shrink-0 rounded-[5px] border border-border-strong bg-surface p-1">
+                  <div className="h-full w-full overflow-hidden rounded-[2px] bg-raised">
                     <img
                       src={PROFILE.portrait}
                       alt={PROFILE.name}
@@ -34,7 +34,7 @@ export default function HomePage() {
                   <p className="font-mono text-xs text-muted-foreground leading-snug">
                     {PROFILE.context}
                   </p>
-                  <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-medium tracking-[-0.03em] leading-[1.06] text-foreground">
+                  <h1 className="font-serif text-4xl sm:text-5xl lg:text-[64px] font-normal tracking-[-0.025em] leading-[1.03] text-foreground">
                     {PROFILE.name}
                   </h1>
                 </div>
@@ -48,7 +48,7 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 pt-1">
                 <a
                   href="#work"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-4 sm:px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-[4px] bg-foreground px-4 sm:px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
                 >
                   <span>View work</span>
                   <ArrowDown strokeWidth={1.5} className="h-4 w-4" />
@@ -60,7 +60,7 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-secondary">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-accent"
                 >
                   <Mail strokeWidth={1.5} className="h-4 w-4 shrink-0" />
                   <span className="sm:hidden">Email</span>
@@ -70,7 +70,7 @@ export default function HomePage() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-accent"
                 >
                   <Github strokeWidth={1.5} className="h-4 w-4 shrink-0" />
                   <span>GitHub</span>
@@ -80,7 +80,7 @@ export default function HomePage() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors duration-150 hover:text-accent"
                 >
                   <Linkedin strokeWidth={1.5} className="h-4 w-4 shrink-0" />
                   <span>LinkedIn</span>
@@ -89,10 +89,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Desktop editorial portrait */}
+            {/* Desktop archival matte portrait */}
             <div className="hidden lg:flex lg:col-span-4 justify-end">
-              <div className="w-full max-w-[272px] rounded-2xl border border-border bg-surface p-2">
-                <div className="aspect-[4/5] overflow-hidden rounded-lg bg-raised">
+              <div className="w-full max-w-[272px] rounded-[6px] border border-border-strong bg-surface p-2.5">
+                <div className="aspect-[4/5] overflow-hidden rounded-[2px] bg-raised">
                   <img
                     src={PROFILE.portrait}
                     alt={PROFILE.name}
@@ -104,32 +104,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Flagship Work & Additional Projects */}
+        {/* Chapter I & II: Flagship Plates & Selected Index */}
         <ProjectShowcase />
 
-        {/* GitHub Repositories */}
+        {/* Chapter III: GitHub Repositories */}
         <RepoArchive repos={repos} />
 
-        {/* Experience & Technical Stack (Open hairline layout) */}
+        {/* Chapter IV: Experience & Technical Stack */}
         <section
           id="background"
-          className="scroll-mt-16 py-12 sm:py-20 border-t border-border"
+          className="scroll-mt-16 archival-rule py-12 sm:py-20"
         >
           <p className="font-mono text-xs text-accent tabular-nums mb-2">
-            04 — Background
+            IV — Background
           </p>
-          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground mb-8 sm:mb-10">
+          <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-foreground mb-8 sm:mb-10">
             Experience &amp; technical stack
           </h2>
 
           <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12">
             {/* Experience column */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="divide-y divide-border border-y border-border">
+              <div className="divide-y divide-border border-y border-border-strong">
                 {EXPERIENCE.map((item) => (
                   <div key={item.role} className="py-5 space-y-1.5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-medium text-foreground">
+                      <h3 className="font-serif text-lg font-medium text-foreground">
                         {item.role}
                       </h3>
                       <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -151,7 +151,7 @@ export default function HomePage() {
 
             {/* Stack column */}
             <div className="lg:col-span-6">
-              <div className="divide-y divide-border border-y border-border">
+              <div className="divide-y divide-border border-y border-border-strong">
                 {SKILL_GROUPS.map((group) => (
                   <div
                     key={group.label}
@@ -164,7 +164,7 @@ export default function HomePage() {
                       {group.items.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-md bg-raised px-2.5 py-1 font-mono text-xs text-foreground"
+                          className="rounded-[4px] border border-border bg-surface px-2.5 py-1 font-mono text-xs text-foreground"
                         >
                           {skill}
                         </span>
@@ -177,21 +177,21 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact & Footer */}
+        {/* Contact & Colophon */}
         <section
           id="contact"
-          className="scroll-mt-16 py-12 sm:py-16 border-t border-border"
+          className="scroll-mt-16 archival-rule py-12 sm:py-16"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+              <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-foreground">
                 Get in touch
               </h2>
               <p className="text-sm text-secondary max-w-lg">
                 For engineering roles, technical consulting, or architecture inquiries, email{" "}
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="font-mono text-foreground underline underline-offset-4 transition-colors duration-150 hover:text-accent break-all sm:break-normal"
+                  className="font-mono text-foreground underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:text-accent hover:decoration-accent break-all sm:break-normal"
                 >
                   {PROFILE.email}
                 </a>
@@ -201,7 +201,7 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 shrink-0">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
+                className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-[4px] bg-foreground px-4 text-xs font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
               >
                 <Mail strokeWidth={1.5} className="h-4 w-4" />
                 <span>Send email</span>
@@ -212,7 +212,7 @@ export default function HomePage() {
 
           <footer className="mt-10 sm:mt-12 border-t border-border pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
             <p className="tabular-nums">
-              © {new Date().getFullYear()} {PROFILE.name}
+              © {new Date().getFullYear()} {PROFILE.name} — Archival Edition
             </p>
             <div className="flex items-center gap-6">
               <a

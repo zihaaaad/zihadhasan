@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Anek_Bangla } from "next/font/google";
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono, Anek_Bangla } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { GoogleTagManager } from "@/components/providers/google-tag-manager";
 import { generatePersonSchema } from "@/lib/schema-generator";
 
-const geist = Geist({
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -73,7 +80,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${anekBangla.variable}`}
+      className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${anekBangla.variable}`}
     >
       <body className="font-sans bg-background text-foreground selection:bg-accent/15 selection:text-foreground">
         <ThemeProvider

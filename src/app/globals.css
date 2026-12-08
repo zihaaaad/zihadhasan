@@ -10,35 +10,39 @@
   --color-secondary: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --font-serif: var(--font-serif), var(--font-bengali), Georgia, Cambria, serif;
   --font-sans: var(--font-sans), var(--font-bengali), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --raised: #efede7;
-  --foreground: #181715;
-  --secondary: #57534e;
-  --muted-foreground: #78716c;
-  --border: rgba(24, 23, 21, 0.09);
-  --accent: #0f5132;
-  --accent-foreground: #ffffff;
+  --background: #f4efe6;
+  --surface: #fbf8f2;
+  --raised: #eae2d3;
+  --foreground: #1b1917;
+  --secondary: #544d46;
+  --muted-foreground: #746b61;
+  --border: rgba(27, 25, 23, 0.13);
+  --border-strong: rgba(27, 25, 23, 0.24);
+  --accent: #7c2d12;
+  --accent-foreground: #fbf8f2;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: #111112;
-  --surface: #171719;
-  --raised: #222225;
-  --foreground: #ececeb;
-  --secondary: #a1a1a6;
-  --muted-foreground: #7e7e85;
-  --border: rgba(236, 236, 235, 0.09);
-  --accent: #34d399;
-  --accent-foreground: #052e16;
+  --background: #141210;
+  --surface: #1c1916;
+  --raised: #26221e;
+  --foreground: #efe9de;
+  --secondary: #b5aca0;
+  --muted-foreground: #8a8176;
+  --border: rgba(239, 233, 222, 0.12);
+  --border-strong: rgba(239, 233, 222, 0.22);
+  --accent: #d4955e;
+  --accent-foreground: #141210;
 }
 
 @layer base {
@@ -72,13 +76,21 @@
   }
 
   img {
-    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline: 1px solid rgba(27, 25, 23, 0.1);
     outline-offset: -1px;
   }
 
   .dark img {
-    outline-color: rgba(255, 255, 255, 0.08);
+    outline-color: rgba(239, 233, 222, 0.1);
   }
+}
+
+.archival-rule {
+  border-top: 1px solid var(--border-strong);
+  background-image: linear-gradient(var(--border), var(--border));
+  background-size: 100% 1px;
+  background-position: 0 3px;
+  background-repeat: no-repeat;
 }
 
 .shot-zoom {
@@ -96,7 +108,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .shot-trigger:hover .shot-zoom {
-    transform: scale(1.018);
+    transform: scale(1.015);
   }
 }
 
