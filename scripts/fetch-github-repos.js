@@ -74,6 +74,10 @@ try {
     }
 }
 
-// Write to static file
-fs.writeFileSync(outputPath, JSON.stringify(repos, null, 2), "utf-8");
-console.log(`Saved static repository data to: ${outputPath}`);
+// Write to static file (preserve existing snapshot if fetch returned empty)
+if (repos.length > 0 || !fs.existsSync(outputPath)) {
+    fs.writeFileSync(outputPath, JSON.stringify(repos, null, 2), "utf-8");
+    console.log(`Saved static repository data to: ${outputPath}`);
+} else {
+    console.warn("Fetch returned 0 repositories; keeping existing static repository snapshot.");
+}

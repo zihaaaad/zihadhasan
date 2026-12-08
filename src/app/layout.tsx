@@ -1,125 +1,97 @@
 import type { Metadata } from "next";
-import { Inter_Tight, Outfit, Anek_Bangla } from "next/font/google";
+import { Inter, JetBrains_Mono, Anek_Bangla } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { cn } from "@/lib/utils";
 import { GoogleTagManager } from "@/components/providers/google-tag-manager";
 import { generatePersonSchema } from "@/lib/schema-generator";
-import { AuthProvider } from "@/components/auth/auth-provider";
-import { AuthModal } from "@/components/auth/auth-modal";
-import { MobileDock } from "@/components/shared/mobile-dock";
-import { Toaster } from "sonner";
-import { SettingsProvider } from "@/components/providers/settings-provider";
 
-const interTight = Inter_Tight({
- variable: "--font-sans",
- subsets: ["latin"],
- display: "swap",
+const inter = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
-const outfit = Outfit({
- variable: "--font-heading",
- subsets: ["latin"],
- display: "swap",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const anekBangla = Anek_Bangla({
- variable: "--font-bengali",
- subsets: ["bengali"],
- display: "swap",
+  variable: "--font-bengali",
+  subsets: ["bengali"],
+  display: "swap",
 });
 
-import { CMSService } from "@/lib/cms-service";
-
-export async function generateMetadata(): Promise<Metadata> {
- const settings = await CMSService.getGlobalSettings();
-
- const title = settings?.siteTitle || "Zihad Hasan | Generative AI & Full-Stack Developer";
- const description = settings?.siteDescription || "Zihad Hasan is a Generative AI and Full-Stack Developer specializing in scalable workflow automation, system architecture, and cybersecurity. Author of Digital Shikar. Explore his projects, AI courses, and writing.";
-
- // Default keywords + dynamic ones
- const defaultKeywords = [
- "Zihad Hasan", "Generative AI Developer", "Full Stack Developer", "AI Teacher", "Generative AI", "Prompt Engineering", "Workflow Automation", "Google Apps Script", "Next.js", "React", "Laravel", "Python", "Electron", "Firebase", "Cybersecurity", "Penetration Testing", "Ethical Hacking", "Digital Shikar", "Bangladesh", "Dhaka", "AI Instructor"
- ];
-
- const dynamicKeywords = settings?.seoKeywords || [];
- const keywords = Array.from(new Set([...defaultKeywords, ...dynamicKeywords]));
-
- return {
- metadataBase: new URL("https://zihadhasan.web.app"),
- title: {
- default: title,
- template: "%s | Zihad Hasan"
- },
- description: description,
- keywords: keywords,
- authors: [{ name: "Zihad Hasan" }],
- creator: "Zihad Hasan",
- openGraph: {
- type: "website",
- locale: "en_US",
- url: "https://zihadhasan.web.app",
- siteName: "Zihad Hasan",
- title: title,
- description: description,
- },
- twitter: {
- card: "summary_large_image",
- title: title,
- description: description,
- creator: "@zihadhasan",
- },
- icons: {
- icon: "/favicon.ico",
- },
- verification: {
- google: "jPkgFKbB6U3TsCNK8ijsHyM6hJWLNWwFA3F-sU0zy0I",
- },
- };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL("https://zihadhasan.web.app"),
+  title: "Zihad Hasan — Generative AI & Full-Stack Developer",
+  description:
+    "Developer portfolio of Zihad Hasan featuring desktop tooling, AI systems, workflow automation, security engineering, and open-source projects.",
+  keywords: [
+    "Zihad Hasan",
+    "Generative AI Developer",
+    "Full-Stack Developer",
+    "Next.js",
+    "TypeScript",
+    "Electron",
+    "Python",
+    "Cybersecurity",
+    "Bangladesh",
+  ],
+  authors: [{ name: "Zihad Hasan" }],
+  creator: "Zihad Hasan",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://zihadhasan.web.app",
+    siteName: "Zihad Hasan",
+    title: "Zihad Hasan — Generative AI & Full-Stack Developer",
+    description:
+      "Selected software engineering, desktop tooling, AI, and security projects by Zihad Hasan.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Zihad Hasan — Generative AI & Full-Stack Developer",
+    description:
+      "Selected software engineering, desktop tooling, AI, and security projects by Zihad Hasan.",
+  },
+  icons: {
+    icon: "/favicon.ico",
+  },
+  verification: {
+    google: "jPkgFKbB6U3TsCNK8ijsHyM6hJWLNWwFA3F-sU0zy0I",
+  },
+};
 
 export default function RootLayout({
- children,
+  children,
 }: Readonly<{
- children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
- return (
- <html lang="en" suppressHydrationWarning>
- <body
- className={cn(
- interTight.variable,
- outfit.variable,
- anekBangla.variable,
- "antialiased bg-background text-foreground relative selection:bg-primary/20 selection:text-primary font-sans"
- )}
- >
- <ThemeProvider
- attribute="class"
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} ${anekBangla.variable}`}
+    >
+      <body className="font-sans bg-background text-foreground selection:bg-accent/20 selection:text-foreground">
+        <ThemeProvider
+          attribute="class"
           defaultTheme="light"
-          forcedTheme="light"
- enableSystem={false}
- disableTransitionOnChange
- >
- <SmoothScroll>
- <AuthProvider>
- <SettingsProvider>
- <AuthModal />
- <GoogleTagManager containerId="GTM-WBP6HZV2" />
- <script
- type="application/ld+json"
- dangerouslySetInnerHTML={{
- __html: JSON.stringify(generatePersonSchema()),
- }}
- />
- {children}
- <MobileDock />
- <Toaster position="top-center" richColors theme="system" />
- </SettingsProvider>
- </AuthProvider>
- </SmoothScroll>
- </ThemeProvider>
- </body>
- </html>
- );
+          enableSystem={true}
+          disableTransitionOnChange
+        >
+          <GoogleTagManager containerId="GTM-WBP6HZV2" />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(generatePersonSchema()),
+            }}
+          />
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }
