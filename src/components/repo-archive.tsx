@@ -75,9 +75,9 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
   return (
     <section
       id="open-source"
-      className="scroll-mt-20 py-16 sm:py-20 border-t border-border"
+      className="scroll-mt-16 py-12 sm:py-20 border-t border-border"
     >
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-8">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-6 sm:mb-8">
         <div>
           <p className="font-mono text-xs text-accent tabular-nums mb-2">
             03 — Open source
@@ -101,13 +101,13 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search"
             aria-label="Search repositories"
-            className="h-9 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
+            className="h-10 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/40"
           />
         </div>
       </div>
 
-      {/* Language filters */}
-      <div className="flex flex-wrap gap-1.5 mb-6">
+      {/* Horizontal scrollable rail on phones, wrapping row on desktop */}
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap gap-2 pb-1 sm:pb-0 mb-6">
         {languages.map((lang) => {
           const active = language === lang;
           return (
@@ -115,7 +115,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
               key={lang}
               type="button"
               onClick={() => setLanguage(lang)}
-              className={`h-8 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
+              className={`shrink-0 h-10 sm:h-8 rounded-md border px-3 sm:px-2.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
                 active
                   ? "border-foreground bg-foreground text-background"
                   : "border-border bg-surface text-secondary hover:bg-raised hover:text-foreground"
@@ -145,7 +145,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
                   href={repo.html_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex max-w-full items-center gap-2 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
+                  className="inline-flex max-w-full min-h-[32px] items-center gap-2 font-mono text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
                 >
                   <span className="truncate">{repo.name}</span>
                 </a>
@@ -153,13 +153,13 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
 
               {/* Description (5 cols) */}
               <div className="md:col-span-5 min-w-0">
-                <p className="text-xs text-secondary truncate">
+                <p className="text-xs leading-relaxed text-secondary line-clamp-2 md:line-clamp-none md:truncate">
                   {repo.description || "Public repository on GitHub"}
                 </p>
               </div>
 
               {/* Language + Date + Links (3 cols) */}
-              <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-4">
+              <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3 sm:gap-4">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
                   <span
                     className={`h-2 w-2 rounded-full ${
@@ -171,7 +171,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
                   <span>{repo.language || "Docs"}</span>
                 </span>
 
-                <span className="font-mono text-xs text-muted-foreground tabular-nums hidden sm:inline">
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">
                   {new Date(repo.updated_at).toLocaleDateString("en-US", {
                     month: "short",
                     year: "numeric",
@@ -185,7 +185,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Live site for ${repo.name}`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-surface hover:text-foreground"
+                      className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-surface hover:text-foreground"
                     >
                       <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                     </a>
@@ -195,7 +195,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`GitHub repository for ${repo.name}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-surface hover:text-foreground"
+                    className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-surface hover:text-foreground"
                   >
                     <Github strokeWidth={1.5} className="h-4 w-4" />
                   </a>
@@ -211,7 +211,7 @@ export function RepoArchive({ repos }: RepoArchiveProps) {
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="inline-flex h-9 items-center rounded-lg border border-border bg-surface px-4 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-raised active:scale-[0.97]"
+            className="inline-flex h-10 sm:h-9 items-center rounded-lg border border-border bg-surface px-4 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-raised active:scale-[0.97]"
           >
             {expanded
               ? "Show fewer repositories"

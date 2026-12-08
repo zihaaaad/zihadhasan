@@ -23,75 +23,77 @@ export function Header() {
   const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#top"
-          className="text-base font-medium tracking-[-0.01em] text-foreground transition-opacity duration-150 hover:opacity-75"
-        >
-          {PROFILE.name}
-        </a>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden sm:flex items-center gap-7"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-normal text-secondary transition-colors duration-150 hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-1">
+    <>
+      <header className="sticky top-0 z-40 h-14 border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+            href="#top"
+            className="inline-flex min-h-[40px] items-center text-base font-medium tracking-[-0.01em] text-foreground transition-opacity duration-150 hover:opacity-75"
           >
-            <Github strokeWidth={1.5} className="h-4 w-4" />
+            {PROFILE.name}
           </a>
 
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+          <nav
+            aria-label="Primary navigation"
+            className="hidden sm:flex items-center gap-7"
           >
-            {mounted ? (
-              isDark ? (
-                <Sun strokeWidth={1.5} className="h-4 w-4" />
-              ) : (
-                <Moon strokeWidth={1.5} className="h-4 w-4" />
-              )
-            ) : (
-              <span className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[40px] items-center text-sm font-normal text-secondary transition-colors duration-150 hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-      {/* Compact mobile section jump bar */}
+          <div className="flex items-center gap-1">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+            >
+              <Github strokeWidth={1.5} className="h-4 w-4" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+            >
+              {mounted ? (
+                isDark ? (
+                  <Sun strokeWidth={1.5} className="h-4 w-4" />
+                ) : (
+                  <Moon strokeWidth={1.5} className="h-4 w-4" />
+                )
+              ) : (
+                <span className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Non-sticky mobile quick-jump strip so scrolling keeps full viewport height */}
       <nav
         aria-label="Mobile section navigation"
-        className="flex sm:hidden items-center justify-between border-t border-border px-4 py-2 text-xs font-medium text-secondary"
+        className="flex sm:hidden items-center justify-between border-b border-border bg-background px-4 text-xs font-medium text-secondary"
       >
         {NAV_LINKS.map((link) => (
           <a
             key={link.href}
             href={link.href}
-            className="px-2 py-1 rounded-md transition-colors duration-150 hover:text-foreground"
+            className="inline-flex min-h-[44px] items-center px-1.5 transition-colors duration-150 hover:text-foreground"
           >
             {link.label}
           </a>
         ))}
       </nav>
-    </header>
+    </>
   );
 }

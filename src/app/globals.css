@@ -52,6 +52,11 @@
     @apply border-border;
   }
 
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -78,6 +83,15 @@
 
 .shot-zoom {
   transition: transform 240ms var(--ease-out);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

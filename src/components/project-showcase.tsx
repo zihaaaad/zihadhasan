@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -19,6 +19,7 @@ import {
 export function ProjectShowcase() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const flagshipProjects = useMemo(
     () => FEATURED_PROJECTS.filter((p) => p.flagship),
@@ -82,6 +83,21 @@ export function ProjectShowcase() {
     };
   }, [selectedIndex, closeLightbox, showPrev, showNext]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    if (typeof endX === "number") {
+      const delta = endX - touchStartX.current;
+      if (delta > 48) showPrev();
+      else if (delta < -48) showNext();
+    }
+    touchStartX.current = null;
+  };
+
   const getCategoryCount = (cat: ProjectCategory) =>
     cat === "All"
       ? FEATURED_PROJECTS.filter((p) => !p.flagship).length
@@ -90,8 +106,8 @@ export function ProjectShowcase() {
   return (
     <>
       {/* Section 1: Flagship Platforms (Asymmetric 12-col editorial spreads) */}
-      <section id="work" className="scroll-mt-20 py-16 sm:py-20 border-t border-border">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-10">
+      <section id="work" className="scroll-mt-16 py-12 sm:py-20 border-t border-border">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-10">
           <div>
             <p className="font-mono text-xs text-accent tabular-nums mb-2">
               01 — Flagship platforms
@@ -111,7 +127,7 @@ export function ProjectShowcase() {
             return (
               <article
                 key={project.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 py-10 sm:py-12 items-center"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 py-8 sm:py-12 items-center"
               >
                 {/* Screenshot frame (7 cols) */}
                 <div
@@ -142,7 +158,7 @@ export function ProjectShowcase() {
 
                 {/* Editorial spec column (5 cols) */}
                 <div
-                  className={`lg:col-span-5 min-w-0 space-y-5 ${
+                  className={`lg:col-span-5 min-w-0 space-y-4 sm:space-y-5 ${
                     mediaFirstOnDesktop ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
@@ -195,7 +211,7 @@ export function ProjectShowcase() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
                       >
                         <span>{project.domain || "Visit site"}</span>
                         <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
@@ -206,7 +222,7 @@ export function ProjectShowcase() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-normal text-secondary transition-colors duration-150 hover:text-foreground"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-normal text-secondary transition-colors duration-150 hover:text-foreground"
                       >
                         <Github strokeWidth={1.5} className="h-4 w-4" />
                         <span>Source</span>
@@ -221,8 +237,8 @@ export function ProjectShowcase() {
       </section>
 
       {/* Section 2: Curated Screenshot Index */}
-      <section className="py-16 sm:py-20">
-        <div className="flex flex-col gap-6 mb-10">
+      <section className="py-12 sm:py-20">
+        <div className="flex flex-col gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs text-accent tabular-nums mb-2">
@@ -233,14 +249,14 @@ export function ProjectShowcase() {
               </h2>
             </div>
             <p className="text-sm text-secondary">
-              Click any screenshot to inspect full-size
+              Select any screenshot to inspect full-size
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-2"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap gap-2 pb-1 sm:pb-0"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
@@ -253,7 +269,7 @@ export function ProjectShowcase() {
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
+                  className={`shrink-0 inline-flex h-10 sm:h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
                     isActive
                       ? "border-foreground bg-foreground text-background"
                       : "border-border bg-surface text-secondary hover:bg-raised hover:text-foreground"
@@ -303,7 +319,7 @@ export function ProjectShowcase() {
                   <span>
                     {project.number} · {project.category}
                   </span>
-                  <span>{project.badge || project.year}</span>
+                  <span>{project.year}</span>
                 </div>
 
                 <h3 className="text-lg font-medium tracking-[-0.01em] text-foreground">
@@ -329,7 +345,7 @@ export function ProjectShowcase() {
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-2">
                     {project.liveUrl || project.githubUrl ? (
                       <div className="flex flex-wrap items-center gap-4">
                         {project.liveUrl && (
@@ -337,7 +353,7 @@ export function ProjectShowcase() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground transition-colors duration-150 hover:text-accent"
+                            className="inline-flex min-h-[40px] items-center gap-1 text-xs font-medium text-foreground transition-colors duration-150 hover:text-accent"
                           >
                             <span>Live site</span>
                             <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
@@ -348,7 +364,7 @@ export function ProjectShowcase() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-normal text-secondary transition-colors duration-150 hover:text-foreground"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-normal text-secondary transition-colors duration-150 hover:text-foreground"
                           >
                             <Github strokeWidth={1.5} className="h-4 w-4" />
                             <span>Source</span>
@@ -356,15 +372,15 @@ export function ProjectShowcase() {
                         )}
                       </div>
                     ) : (
-                      <span className="text-xs text-muted-foreground">
-                        Internal deployment
+                      <span className="inline-flex min-h-[40px] items-center text-xs text-muted-foreground">
+                        {project.badge || "Internal deployment"}
                       </span>
                     )}
 
                     <button
                       type="button"
                       onClick={() => setSelectedId(project.id)}
-                      className="text-xs font-medium text-secondary transition-colors duration-150 hover:text-foreground"
+                      className="inline-flex min-h-[40px] items-center px-1 text-xs font-medium text-secondary transition-colors duration-150 hover:text-foreground"
                     >
                       Inspect
                     </button>
@@ -376,13 +392,13 @@ export function ProjectShowcase() {
         </div>
       </section>
 
-      {/* Lightbox Modal (scales from 0.97 + opacity 0, centered) */}
+      {/* Lightbox Modal (mobile-first swipe + thumb bar, desktop keycaps) */}
       {selectedProject && selectedIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${selectedProject.title} preview`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-4 backdrop-blur-sm"
           onClick={closeLightbox}
         >
           <div
@@ -390,28 +406,27 @@ export function ProjectShowcase() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
-                    {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-                    {String(FEATURED_PROJECTS.length).padStart(2, "0")}
-                  </span>
-                  <h3 className="truncate text-base font-medium text-foreground">
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <p className="truncate text-xs text-secondary">
+            <div className="flex items-start sm:items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
+              <div className="min-w-0 space-y-0.5">
+                <p className="font-mono text-xs text-muted-foreground tabular-nums whitespace-nowrap">
+                  {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+                  {String(FEATURED_PROJECTS.length).padStart(2, "0")} ·{" "}
+                  {selectedProject.category}
+                </p>
+                <h3 className="text-base font-medium leading-snug text-foreground">
+                  {selectedProject.title}
+                </h3>
+                <p className="hidden sm:block truncate text-xs text-secondary">
                   {selectedProject.subtitle}
                 </p>
               </div>
 
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+                  className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
                   <ChevronLeft strokeWidth={1.5} className="h-4 w-4" />
                 </button>
@@ -419,7 +434,7 @@ export function ProjectShowcase() {
                   type="button"
                   onClick={showNext}
                   aria-label="Next project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+                  className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
                   <ChevronRight strokeWidth={1.5} className="h-4 w-4" />
                 </button>
@@ -427,26 +442,30 @@ export function ProjectShowcase() {
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close preview"
-                  className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+                  className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
                   <X strokeWidth={1.5} className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Screenshot Stage */}
-            <div className="flex-1 overflow-auto bg-raised p-3 sm:p-6 flex items-center justify-center">
+            {/* Screenshot Stage (supports horizontal touch swipe on mobile) */}
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="flex-1 overflow-auto bg-raised p-3 sm:p-6 flex items-center justify-center touch-pan-y"
+            >
               <img
                 src={selectedProject.image}
                 alt={`${selectedProject.title} full screenshot`}
-                className="max-h-[60vh] w-auto rounded-lg object-contain shadow-md"
+                className="max-h-[48vh] sm:max-h-[60vh] w-auto rounded-lg object-contain shadow-md"
               />
             </div>
 
-            {/* Footer */}
-            <div className="flex flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            {/* Description & Desktop Actions */}
+            <div className="flex flex-col gap-3 border-t border-border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-sm text-secondary">
+                <p className="text-sm text-secondary leading-relaxed">
                   {selectedProject.description}
                 </p>
                 <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground">
@@ -468,7 +487,7 @@ export function ProjectShowcase() {
                 </div>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="hidden sm:flex shrink-0 flex-wrap items-center gap-2">
                 {selectedProject.liveUrl && (
                   <a
                     href={selectedProject.liveUrl}
@@ -489,6 +508,55 @@ export function ProjectShowcase() {
                   >
                     <Github strokeWidth={1.5} className="h-4 w-4" />
                     <span>GitHub</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            {/* Mobile Thumb Navigation + Action Bar */}
+            <div className="flex sm:hidden items-center justify-between gap-2 border-t border-border bg-background px-4 py-3">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={showPrev}
+                  aria-label="Previous project"
+                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-foreground active:scale-[0.97]"
+                >
+                  <ChevronLeft strokeWidth={1.5} className="h-4 w-4" />
+                  <span>Prev</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next project"
+                  className="inline-flex h-10 items-center gap-1 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-foreground active:scale-[0.97]"
+                >
+                  <span>Next</span>
+                  <ChevronRight strokeWidth={1.5} className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {selectedProject.githubUrl && (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Source on GitHub"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-foreground active:scale-[0.97]"
+                  >
+                    <Github strokeWidth={1.5} className="h-4 w-4" />
+                  </a>
+                )}
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-1 rounded-lg bg-foreground px-3.5 text-xs font-medium text-background active:scale-[0.97]"
+                  >
+                    <span>Visit</span>
+                    <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                   </a>
                 )}
               </div>
