@@ -5,8 +5,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-accent: var(--accent);
@@ -16,25 +17,28 @@
 }
 
 :root {
-  --background: #fafafa;
+  --background: #f7f5f0;
   --surface: #ffffff;
-  --foreground: #09090b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --border: #e4e4e7;
-  --accent: #0f766e;
+  --raised: #efede7;
+  --foreground: #181715;
+  --secondary: #57534e;
+  --muted-foreground: #78716c;
+  --border: rgba(24, 23, 21, 0.09);
+  --accent: #0f5132;
   --accent-foreground: #ffffff;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #111114;
-  --foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --accent: #2dd4bf;
-  --accent-foreground: #042f2e;
+  --background: #111112;
+  --surface: #171719;
+  --raised: #222225;
+  --foreground: #ececeb;
+  --secondary: #a1a1a6;
+  --muted-foreground: #7e7e85;
+  --border: rgba(236, 236, 235, 0.09);
+  --accent: #34d399;
+  --accent-foreground: #052e16;
 }
 
 @layer base {
@@ -70,6 +74,31 @@
   .dark img {
     outline-color: rgba(255, 255, 255, 0.08);
   }
+}
+
+.shot-zoom {
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shot-trigger:hover .shot-zoom {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-enter {
+  animation: modal-in 200ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

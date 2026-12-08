@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Expand,
   Github,
-  Lock,
   X,
 } from "lucide-react";
 import {
@@ -19,31 +18,50 @@ import {
 
 export function ProjectShowcase() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const filteredProjects =
-    activeCategory === "All"
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
+  const flagshipProjects = useMemo(
+    () => FEATURED_PROJECTS.filter((p) => p.flagship),
+    []
+  );
+
+  const galleryProjects = useMemo(() => {
+    if (activeCategory === "All") {
+      return FEATURED_PROJECTS.filter((p) => !p.flagship);
+    }
+    return FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  // Lightbox cycles across all 14 featured projects in specimen order
+  const selectedIndex = useMemo(() => {
+    if (!selectedId) return null;
+    const idx = FEATURED_PROJECTS.findIndex((p) => p.id === selectedId);
+    return idx >= 0 ? idx : null;
+  }, [selectedId]);
 
   const selectedProject: FeaturedProject | null =
-    selectedIndex !== null ? filteredProjects[selectedIndex] ?? null : null;
+    selectedIndex !== null ? FEATURED_PROJECTS[selectedIndex] : null;
 
-  const closeLightbox = useCallback(() => setSelectedIndex(null), []);
+  const closeLightbox = useCallback(() => setSelectedId(null), []);
 
   const showPrev = useCallback(() => {
-    setSelectedIndex((prev) => {
-      if (prev === null || filteredProjects.length === 0) return null;
-      return (prev - 1 + filteredProjects.length) % filteredProjects.length;
+    setSelectedId((prev) => {
+      if (!prev) return null;
+      const idx = FEATURED_PROJECTS.findIndex((p) => p.id === prev);
+      const nextIdx =
+        (idx - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length;
+      return FEATURED_PROJECTS[nextIdx].id;
     });
-  }, [filteredProjects.length]);
+  }, []);
 
   const showNext = useCallback(() => {
-    setSelectedIndex((prev) => {
-      if (prev === null || filteredProjects.length === 0) return null;
-      return (prev + 1) % filteredProjects.length;
+    setSelectedId((prev) => {
+      if (!prev) return null;
+      const idx = FEATURED_PROJECTS.findIndex((p) => p.id === prev);
+      const nextIdx = (idx + 1) % FEATURED_PROJECTS.length;
+      return FEATURED_PROJECTS[nextIdx].id;
     });
-  }, [filteredProjects.length]);
+  }, []);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -66,177 +84,300 @@ export function ProjectShowcase() {
 
   const getCategoryCount = (cat: ProjectCategory) =>
     cat === "All"
-      ? FEATURED_PROJECTS.length
+      ? FEATURED_PROJECTS.filter((p) => !p.flagship).length
       : FEATURED_PROJECTS.filter((p) => p.category === cat).length;
 
   return (
-    <section id="projects" className="scroll-mt-20 py-16 sm:py-20 border-t border-border">
-      <div className="flex flex-col gap-6 mb-10">
-        <div className="space-y-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            Selected Work
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Featured Projects &amp; Screenshots
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
-            Production desktop apps, AI extensions, security tools, and internal platforms. Click any screenshot to inspect it full-size.
+    <>
+      {/* Section 1: Flagship Platforms (Asymmetric 12-col editorial spreads) */}
+      <section id="work" className="scroll-mt-20 py-16 sm:py-20 border-t border-border">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-10">
+          <div>
+            <p className="font-mono text-xs text-accent tabular-nums mb-2">
+              01 — Flagship platforms
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+              Production web &amp; desktop engineering
+            </h2>
+          </div>
+          <p className="text-sm text-secondary max-w-md">
+            Live client portals, hardened server infrastructure, and native desktop software
           </p>
         </div>
 
-        {/* Category filter bar */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="flex flex-wrap gap-2"
-        >
-          {PROJECT_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            const count = getCategoryCount(category);
-
+        <div className="divide-y divide-border border-y border-border">
+          {flagshipProjects.map((project, idx) => {
+            const mediaFirstOnDesktop = idx % 2 === 1;
             return (
-              <button
-                key={category}
-                role="tab"
-                aria-selected={isActive}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(category);
-                  setSelectedIndex(null);
-                }}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors duration-150 active:scale-[0.98] ${
-                  isActive
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-surface text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
+              <article
+                key={project.id}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 py-10 sm:py-12 items-center"
               >
-                <span>{category}</span>
-                <span
-                  className={`font-mono text-[11px] tabular-nums ${
-                    isActive ? "opacity-75" : "text-muted-foreground/70"
+                {/* Screenshot frame (7 cols) */}
+                <div
+                  className={`lg:col-span-7 min-w-0 ${
+                    mediaFirstOnDesktop ? "lg:order-1" : "lg:order-2"
                   }`}
                 >
-                  {count}
-                </span>
-              </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(project.id)}
+                    aria-label={`Inspect screenshot for ${project.title}`}
+                    className="shot-trigger group relative block w-full overflow-hidden rounded-2xl border border-border bg-surface p-2 text-left transition-colors duration-150 hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-raised">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} screenshot`}
+                        loading={idx < 2 ? "eager" : "lazy"}
+                        className="shot-zoom h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/75 px-2.5 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+                      <Expand strokeWidth={1.5} className="h-3.5 w-3.5" />
+                      <span>Inspect</span>
+                    </span>
+                  </button>
+                </div>
+
+                {/* Editorial spec column (5 cols) */}
+                <div
+                  className={`lg:col-span-5 min-w-0 space-y-5 ${
+                    mediaFirstOnDesktop ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4 font-mono text-xs text-muted-foreground tabular-nums">
+                    <span>
+                      {project.number} · {project.category}
+                    </span>
+                    <span>{project.year}</span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-foreground">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-secondary">{project.subtitle}</p>
+                  </div>
+
+                  <p className="text-sm leading-relaxed text-secondary">
+                    {project.description}
+                  </p>
+
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className="space-y-1.5 border-t border-border pt-4 text-xs text-secondary">
+                      {project.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-raised px-2 py-0.5 font-mono text-xs text-secondary"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-5 pt-1">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent"
+                      >
+                        <span>{project.domain || "Visit site"}</span>
+                        <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-normal text-secondary transition-colors duration-150 hover:text-foreground"
+                      >
+                        <Github strokeWidth={1.5} className="h-4 w-4" />
+                        <span>Source</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* 2-Column Project Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {filteredProjects.map((project, index) => (
-          <article
-            key={project.id}
-            className="min-w-0 group flex flex-col rounded-2xl border border-border bg-surface p-3 sm:p-4 transition-colors transition-shadow duration-200 hover:border-foreground/25 hover:shadow-sm"
-          >
-            {/* Screenshot Preview Frame (concentric inner radius: 16px outer - 12px/16px padding -> rounded-xl) */}
-            <button
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              aria-label={`Inspect screenshot for ${project.title}`}
-              className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <img
-                src={project.image}
-                alt={`${project.title} screenshot`}
-                loading={index < 4 ? "eager" : "lazy"}
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-              <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-black/15 bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
-                <Expand className="h-3 w-3" />
-                Preview
-              </span>
-            </button>
-
-            {/* Card Body */}
-            <div className="flex flex-1 flex-col pt-4 px-1 pb-1">
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  {project.category}
-                </span>
-                {project.badge && (
-                  <span className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
-                    <Lock className="h-2.5 w-2.5" />
-                    {project.badge}
-                  </span>
-                )}
-              </div>
-
-              <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                {project.title}
-              </h3>
-              <p className="text-xs font-medium text-muted-foreground mb-2.5">
-                {project.subtitle}
+      {/* Section 2: Curated Screenshot Index */}
+      <section className="py-16 sm:py-20">
+        <div className="flex flex-col gap-6 mb-10">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-xs text-accent tabular-nums mb-2">
+                02 — Additional work
               </p>
-
-              <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3 mb-4">
-                {project.description}
-              </p>
-
-              <div className="mt-auto space-y-4">
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                  {project.liveUrl || project.githubUrl ? (
-                    <div className="flex flex-wrap items-center gap-4">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-foreground transition-colors duration-150 hover:text-accent"
-                        >
-                          Live Site
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
-                        >
-                          <Github className="h-3.5 w-3.5" />
-                          Source
-                        </a>
-                      )}
-                    </div>
-                  ) : (
-                    <span className="text-xs text-muted-foreground">
-                      Private institutional deployment
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex(index)}
-                    className="text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground"
-                  >
-                    Zoom
-                  </button>
-                </div>
-              </div>
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+                Tools, security systems &amp; institutional portals
+              </h2>
             </div>
-          </article>
-        ))}
-      </div>
+            <p className="text-sm text-secondary">
+              Click any screenshot to inspect full-size
+            </p>
+          </div>
 
-      {/* Screenshot Lightbox Modal */}
-      {selectedProject && (
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap gap-2"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              const count = getCategoryCount(category);
+
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] ${
+                    isActive
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border bg-surface text-secondary hover:bg-raised hover:text-foreground"
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span
+                    className={`font-mono text-xs tabular-nums ${
+                      isActive ? "opacity-75" : "text-muted-foreground"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {galleryProjects.map((project) => (
+            <article
+              key={project.id}
+              className="min-w-0 flex flex-col rounded-2xl border border-border bg-surface p-3 transition-colors duration-150 hover:border-foreground/20"
+            >
+              {/* Nested radius: outer 16px (rounded-2xl) - padding 8px/12px -> inner 8px (rounded-lg) */}
+              <button
+                type="button"
+                onClick={() => setSelectedId(project.id)}
+                aria-label={`Inspect screenshot for ${project.title}`}
+                className="shot-trigger group relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-raised text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  loading="lazy"
+                  className="shot-zoom h-full w-full object-cover object-top"
+                />
+                <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/75 px-2.5 py-1 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100">
+                  <Expand strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  <span>Preview</span>
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col pt-4 px-1 pb-1">
+                <div className="flex items-center justify-between gap-2 mb-1.5 font-mono text-xs text-muted-foreground tabular-nums">
+                  <span>
+                    {project.number} · {project.category}
+                  </span>
+                  <span>{project.badge || project.year}</span>
+                </div>
+
+                <h3 className="text-lg font-medium tracking-[-0.01em] text-foreground">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-muted-foreground mb-2.5">
+                  {project.subtitle}
+                </p>
+
+                <p className="text-sm leading-relaxed text-secondary line-clamp-3 mb-4">
+                  {project.description}
+                </p>
+
+                <div className="mt-auto space-y-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-raised px-2 py-0.5 font-mono text-xs text-secondary"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+                    {project.liveUrl || project.githubUrl ? (
+                      <div className="flex flex-wrap items-center gap-4">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-foreground transition-colors duration-150 hover:text-accent"
+                          >
+                            <span>Live site</span>
+                            <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-normal text-secondary transition-colors duration-150 hover:text-foreground"
+                          >
+                            <Github strokeWidth={1.5} className="h-4 w-4" />
+                            <span>Source</span>
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        Internal deployment
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedId(project.id)}
+                      className="text-xs font-medium text-secondary transition-colors duration-150 hover:text-foreground"
+                    >
+                      Inspect
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Lightbox Modal (scales from 0.97 + opacity 0, centered) */}
+      {selectedProject && selectedIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
@@ -245,21 +386,22 @@ export function ProjectShowcase() {
           onClick={closeLightbox}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+            className="modal-enter relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Top Bar */}
+            {/* Header */}
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="truncate text-base font-semibold text-foreground">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                    {String(selectedIndex + 1).padStart(2, "0")} /{" "}
+                    {String(FEATURED_PROJECTS.length).padStart(2, "0")}
+                  </span>
+                  <h3 className="truncate text-base font-medium text-foreground">
                     {selectedProject.title}
                   </h3>
-                  <span className="hidden sm:inline-block rounded bg-muted px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                    {selectedProject.category}
-                  </span>
                 </div>
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="truncate text-xs text-secondary">
                   {selectedProject.subtitle}
                 </p>
               </div>
@@ -269,31 +411,31 @@ export function ProjectShowcase() {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeft strokeWidth={1.5} className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={showNext}
                   aria-label="Next project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRight strokeWidth={1.5} className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={closeLightbox}
                   aria-label="Close preview"
-                  className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
+                  className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
                 >
-                  <X className="h-4 w-4" />
+                  <X strokeWidth={1.5} className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Modal Image */}
-            <div className="flex-1 overflow-auto bg-muted/60 p-3 sm:p-6 flex items-center justify-center">
+            {/* Screenshot Stage */}
+            <div className="flex-1 overflow-auto bg-raised p-3 sm:p-6 flex items-center justify-center">
               <img
                 src={selectedProject.image}
                 alt={`${selectedProject.title} full screenshot`}
@@ -301,11 +443,30 @@ export function ProjectShowcase() {
               />
             </div>
 
-            {/* Modal Footer */}
+            {/* Footer */}
             <div className="flex flex-col gap-4 border-t border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <p className="text-sm text-muted-foreground max-w-2xl">
-                {selectedProject.description}
-              </p>
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-sm text-secondary">
+                  {selectedProject.description}
+                </p>
+                <div className="hidden sm:flex items-center gap-3 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <kbd className="rounded border border-border bg-raised px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                      ←
+                    </kbd>
+                    <kbd className="rounded border border-border bg-raised px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                      →
+                    </kbd>
+                    <span className="ml-1">Navigate</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <kbd className="rounded border border-border bg-raised px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                      Esc
+                    </kbd>
+                    <span className="ml-1">Close</span>
+                  </span>
+                </div>
+              </div>
 
               <div className="flex shrink-0 flex-wrap items-center gap-2">
                 {selectedProject.liveUrl && (
@@ -313,10 +474,10 @@ export function ProjectShowcase() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-semibold text-background transition-opacity duration-150 hover:opacity-90"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
                   >
-                    Live Site
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>Visit site</span>
+                    <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                   </a>
                 )}
                 {selectedProject.githubUrl && (
@@ -324,10 +485,10 @@ export function ProjectShowcase() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-xs font-semibold text-foreground transition-colors duration-150 hover:bg-muted"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-raised px-4 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface active:scale-[0.97]"
                   >
-                    <Github className="h-3.5 w-3.5" />
-                    GitHub
+                    <Github strokeWidth={1.5} className="h-4 w-4" />
+                    <span>GitHub</span>
                   </a>
                 )}
               </div>
@@ -335,6 +496,6 @@ export function ProjectShowcase() {
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }

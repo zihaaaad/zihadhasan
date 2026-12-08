@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { Header } from "@/components/header";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { RepoArchive, GitHubRepoItem } from "@/components/repo-archive";
@@ -15,57 +15,51 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Hero */}
-        <section className="py-12 sm:py-16 lg:py-20">
+        <section className="py-12 sm:py-16 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
-                <MapPin className="h-3.5 w-3.5 text-accent" />
-                <span>{PROFILE.location}</span>
-              </div>
+              <p className="font-mono text-xs text-muted-foreground">
+                {PROFILE.context}
+              </p>
 
-              <div className="space-y-3">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-                  {PROFILE.name}
-                </h1>
-                <p className="text-lg sm:text-xl font-medium text-muted-foreground">
-                  {PROFILE.role}
-                </p>
-              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-medium tracking-[-0.03em] leading-[1.04] text-foreground">
+                {PROFILE.name}
+              </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+              <p className="max-w-xl text-base sm:text-lg leading-relaxed text-secondary">
                 {PROFILE.bio}
               </p>
 
+              {/* Strictly one primary action + one secondary action */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href="#projects"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                  href="#work"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
                 >
-                  <span>View Projects</span>
-                  <ArrowDown className="h-4 w-4" />
-                </a>
-
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-muted active:scale-[0.98]"
-                >
-                  <Mail className="h-4 w-4 text-muted-foreground" />
-                  <span>Email Me</span>
+                  <span>View work</span>
+                  <ArrowDown strokeWidth={1.5} className="h-4 w-4" />
                 </a>
 
                 <CopyEmailButton email={PROFILE.email} />
               </div>
 
-              <div className="flex items-center gap-5 pt-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-6 pt-1 text-sm text-secondary">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
+                >
+                  <Mail strokeWidth={1.5} className="h-4 w-4" />
+                  <span>{PROFILE.email}</span>
+                </a>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
                 >
-                  <Github className="h-4 w-4" />
-                  <span>github.com/zihaaaad</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <Github strokeWidth={1.5} className="h-4 w-4" />
+                  <span>GitHub</span>
+                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                 </a>
                 <a
                   href={PROFILE.linkedin}
@@ -73,16 +67,17 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-foreground"
                 >
-                  <Linkedin className="h-4 w-4" />
+                  <Linkedin strokeWidth={1.5} className="h-4 w-4" />
                   <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-4 flex justify-start lg:justify-end">
-              <div className="w-56 sm:w-64 lg:w-full max-w-[280px] rounded-2xl border border-border bg-surface p-2.5 shadow-sm">
-                <div className="aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+              {/* Nested radius: outer rounded-2xl (16px) - p-2 (8px) = inner rounded-lg (8px) */}
+              <div className="w-56 sm:w-64 lg:w-full max-w-[272px] rounded-2xl border border-border bg-surface p-2">
+                <div className="aspect-[4/5] overflow-hidden rounded-lg bg-raised">
                   <img
                     src={PROFILE.portrait}
                     alt={PROFILE.name}
@@ -94,37 +89,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Projects Showcase */}
+        {/* Flagship Work & Additional Projects */}
         <ProjectShowcase />
 
         {/* GitHub Repositories */}
         <RepoArchive repos={repos} />
 
-        {/* Experience & Technical Stack */}
+        {/* Experience & Technical Stack (Open hairline layout) */}
         <section
-          id="about"
+          id="background"
           className="scroll-mt-20 py-16 sm:py-20 border-t border-border"
         >
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            {/* Experience */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                  Background
-                </p>
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                  Experience &amp; Writing
-                </h2>
-              </div>
+          <p className="font-mono text-xs text-accent tabular-nums mb-2">
+            04 — Background
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground mb-10">
+            Experience &amp; technical stack
+          </h2>
 
-              <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            {/* Experience column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="divide-y divide-border border-y border-border">
                 {EXPERIENCE.map((item) => (
-                  <div
-                    key={item.role}
-                    className="border-l-2 border-border pl-4 space-y-1.5"
-                  >
+                  <div key={item.role} className="py-5 space-y-1.5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-base font-semibold text-foreground">
+                      <h3 className="text-base font-medium text-foreground">
                         {item.role}
                       </h3>
                       <span className="font-mono text-xs text-muted-foreground tabular-nums">
@@ -134,43 +124,32 @@ export default function HomePage() {
                     <p className="text-xs font-medium text-accent">
                       {item.organization}
                     </p>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-secondary pt-1">
                       {item.summary}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-sm text-muted-foreground border-t border-border pt-4">
-                {PROFILE.authorNote}
-              </p>
+              <p className="text-sm text-secondary">{PROFILE.authorNote}</p>
             </div>
 
-            {/* Technical Stack */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-2">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                  Capabilities
-                </p>
-                <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                  Core Stack
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Stack column */}
+            <div className="lg:col-span-6">
+              <div className="divide-y divide-border border-y border-border">
                 {SKILL_GROUPS.map((group) => (
                   <div
                     key={group.label}
-                    className="rounded-xl border border-border bg-surface p-4 space-y-3"
+                    className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
                   >
-                    <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
+                    <h3 className="sm:col-span-4 text-xs font-medium text-muted-foreground">
                       {group.label}
                     </h3>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="sm:col-span-8 flex flex-wrap gap-1.5">
                       {group.items.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                          className="rounded-md bg-raised px-2.5 py-1 font-mono text-xs text-foreground"
                         >
                           {skill}
                         </span>
@@ -188,43 +167,39 @@ export default function HomePage() {
           id="contact"
           className="scroll-mt-20 py-14 sm:py-16 border-t border-border"
         >
-          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1.5">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                Contact
-              </p>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                Have a project or engineering role in mind?
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="space-y-2">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-foreground">
+                Get in touch
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Reach out directly via email at{" "}
+              <p className="text-sm text-secondary max-w-lg">
+                For engineering roles, technical consulting, or architecture inquiries, email{" "}
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="font-mono text-foreground underline underline-offset-4 hover:text-accent"
+                  className="font-mono text-foreground underline underline-offset-4 transition-colors duration-150 hover:text-accent"
                 >
                   {PROFILE.email}
                 </a>
-                .
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-opacity duration-150 hover:opacity-90 active:scale-[0.97]"
               >
-                <Mail className="h-4 w-4" />
-                <span>Send Email</span>
+                <Mail strokeWidth={1.5} className="h-4 w-4" />
+                <span>Send email</span>
               </a>
-              <CopyEmailButton email={PROFILE.email} />
+              <CopyEmailButton email={PROFILE.email} variant="inline" />
             </div>
           </div>
 
-          <footer className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
+          <footer className="mt-12 border-t border-border pt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
             <p className="tabular-nums">
-              © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js.
+              © {new Date().getFullYear()} {PROFILE.name}
             </p>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-6">
               <a
                 href={PROFILE.github}
                 target="_blank"

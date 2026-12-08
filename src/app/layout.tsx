@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Anek_Bangla } from "next/font/google";
+import { Geist, Geist_Mono, Anek_Bangla } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { GoogleTagManager } from "@/components/providers/google-tag-manager";
 import { generatePersonSchema } from "@/lib/schema-generator";
 
-const inter = Inter({
+const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://zihadhasan.web.app"),
   title: "Zihad Hasan — Generative AI & Full-Stack Developer",
   description:
-    "Developer portfolio of Zihad Hasan featuring desktop tooling, AI systems, workflow automation, security engineering, and open-source projects.",
+    "Engineering portfolio of Zihad Hasan featuring production client web platforms, offline-first desktop utilities, and security tooling.",
   keywords: [
     "Zihad Hasan",
     "Generative AI Developer",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     siteName: "Zihad Hasan",
     title: "Zihad Hasan — Generative AI & Full-Stack Developer",
     description:
-      "Selected software engineering, desktop tooling, AI, and security projects by Zihad Hasan.",
+      "Production client web platforms, offline-first desktop utilities, and security tools by Zihad Hasan.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Zihad Hasan — Generative AI & Full-Stack Developer",
     description:
-      "Selected software engineering, desktop tooling, AI, and security projects by Zihad Hasan.",
+      "Production client web platforms, offline-first desktop utilities, and security tools by Zihad Hasan.",
   },
   icons: {
     icon: "/favicon.ico",
@@ -73,9 +73,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${anekBangla.variable}`}
+      className={`${geist.variable} ${geistMono.variable} ${anekBangla.variable}`}
     >
-      <body className="font-sans bg-background text-foreground selection:bg-accent/20 selection:text-foreground">
+      <body className="font-sans bg-background text-foreground selection:bg-accent/15 selection:text-foreground">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

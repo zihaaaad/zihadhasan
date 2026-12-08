@@ -5,10 +5,15 @@ import { Check, Copy } from "lucide-react";
 
 interface CopyEmailButtonProps {
   email: string;
-  className?: string;
+  label?: string;
+  variant?: "button" | "inline";
 }
 
-export function CopyEmailButton({ email, className = "" }: CopyEmailButtonProps) {
+export function CopyEmailButton({
+  email,
+  label = "Copy email",
+  variant = "button",
+}: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -17,26 +22,49 @@ export function CopyEmailButton({ email, className = "" }: CopyEmailButtonProps)
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback ignored if clipboard permissions are restricted
+      // Clipboard write may fail if browser denies permission
     }
   };
+
+  if (variant === "inline") {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? "Email copied" : `Copy ${email}`}
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-secondary transition-colors duration-150 hover:bg-raised hover:text-foreground active:scale-[0.97]"
+      >
+        {copied ? (
+          <>
+            <Check strokeWidth={1.5} className="h-4 w-4 text-accent" />
+            <span className="text-foreground">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy strokeWidth={1.5} className="h-4 w-4" />
+            <span>{label}</span>
+          </>
+        )}
+      </button>
+    );
+  }
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? "Email copied to clipboard" : `Copy ${email}`}
-      className={`inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-medium text-foreground transition-colors transition-transform duration-150 hover:bg-muted active:scale-[0.98] ${className}`}
+      aria-label={copied ? "Email copied" : `Copy ${email}`}
+      className="inline-flex h-11 items-center gap-2 rounded-lg border border-border bg-raised px-5 text-sm font-medium text-foreground transition-colors transition-transform duration-150 hover:bg-surface active:scale-[0.97]"
     >
       {copied ? (
         <>
-          <Check className="h-4 w-4 text-accent" />
+          <Check strokeWidth={1.5} className="h-4 w-4 text-accent" />
           <span>Copied</span>
         </>
       ) : (
         <>
-          <Copy className="h-4 w-4 text-muted-foreground" />
-          <span>Copy email</span>
+          <Copy strokeWidth={1.5} className="h-4 w-4 text-secondary" />
+          <span>{label}</span>
         </>
       )}
     </button>

@@ -39,19 +39,6 @@
     "private": false
   },
   {
-    "id": "whatsapp-mcp",
-    "name": "whatsapp-mcp",
-    "description": "WhatsApp MCP server",
-    "html_url": "https://github.com/zihaaaad/whatsapp-mcp",
-    "homepage": "https://x.com/LukeHarries_/status/1905986562388635913",
-    "stargazers_count": 0,
-    "forks_count": 0,
-    "language": "Go",
-    "updated_at": "2026-10-11T11:46:52Z",
-    "topics": [],
-    "private": false
-  },
-  {
     "id": "ctf-solver-skill",
     "name": "ctf-solver-skill",
     "description": "Portable, install-ready CTF-solving skill for AI agents and operators: triage flow, per-category playbooks, verification discipline, and failure modes.",
@@ -243,19 +230,6 @@
     "forks_count": 0,
     "language": "HTML",
     "updated_at": "2026-09-16T05:23:38Z",
-    "topics": [],
-    "private": false
-  },
-  {
-    "id": "typing-skills",
-    "name": "typing-skills",
-    "description": "",
-    "html_url": "https://github.com/zihaaaad/typing-skills",
-    "homepage": "https://typing-skills-opal.vercel.app",
-    "stargazers_count": 0,
-    "forks_count": 0,
-    "language": "TypeScript",
-    "updated_at": "2026-09-16T05:23:22Z",
     "topics": [],
     "private": false
   },

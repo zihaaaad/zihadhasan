@@ -18,12 +18,12 @@ let repos = [];
 try {
     console.log("Attempting to fetch via GitHub CLI...");
     const cliOutput = execSync(
-        `gh repo list --limit 100 --json name,description,url,homepageUrl,stargazerCount,forkCount,primaryLanguage,updatedAt,isPrivate`,
+        `gh repo list --limit 100 --json name,description,url,homepageUrl,stargazerCount,forkCount,primaryLanguage,updatedAt,isPrivate,isFork`,
         { encoding: "utf-8" }
     );
     const parsed = JSON.parse(cliOutput);
     repos = parsed
-        .filter(repo => !repo.isPrivate) // Prevent private metadata exposure
+        .filter(repo => !repo.isPrivate && !repo.isFork) // Prevent private metadata exposure and exclude forks
         .map(repo => ({
             id: repo.name,
             name: repo.name,
@@ -51,7 +51,7 @@ try {
             );
             const data = JSON.parse(res);
             repos = data
-                .filter((repo) => !repo.private) // Prevent private metadata exposure
+                .filter((repo) => !repo.private && !repo.fork) // Prevent private metadata exposure and exclude forks
                 .map((repo) => ({
                     id: repo.id,
                     name: repo.name,
